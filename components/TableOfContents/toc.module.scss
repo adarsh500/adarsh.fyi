@@ -1,0 +1,89 @@
+@import "@styles/mixins";
+
+$ease: 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+
+// Colours come from the blog page it sits in.
+.toc {
+  position: absolute;
+  top: 4rem;
+  bottom: 0;
+  right: calc(100% + 36px);
+  width: 184px;
+  font-size: 14px;
+  line-height: 1.4;
+  animation: appear 0.4s both;
+
+  @include mobile {
+    display: none;
+  }
+
+  ul {
+    position: sticky;
+    top: 112px;
+    max-height: calc(100vh - 144px);
+    margin: 0;
+    padding: 0;
+    overflow: hidden auto;
+    list-style: none;
+    scrollbar-width: none;
+  }
+
+  a {
+    position: relative;
+    display: block;
+    padding: 5px 0;
+    color: var(--faint);
+    transition: color 0.2s;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      left: 0;
+      width: 16px;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: 0 50%;
+      transition: transform $ease;
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  span {
+    display: block;
+    max-width: 156px;
+    transition: transform $ease;
+  }
+
+  a:hover,
+  a:focus-visible,
+  a[aria-current] {
+    color: var(--ink);
+
+    &::before {
+      transform: none;
+    }
+
+    span {
+      transform: translateX(26px);
+    }
+  }
+}
+
+.nested {
+  padding-left: 12px;
+
+  span {
+    max-width: 144px;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

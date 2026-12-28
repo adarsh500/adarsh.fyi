@@ -1,18 +1,31 @@
 import BlurImage from "@components/BlurImage";
+import Rerenders from "@components/Rerenders";
+import Slivers from "@components/Slivers";
+import TableOfContents from "@components/TableOfContents";
 import ViewCounter from "@components/ViewCounter";
 import { allPosts } from "contentlayer/generated";
 import { format, parseISO } from "date-fns";
 import { Metadata } from "next";
 import { useMDXComponent } from "next-contentlayer/hooks";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import Balancer from "react-wrap-balancer";
+import { ComponentPropsWithoutRef } from "react";
 import styles from "../blog.module.scss";
 
 export const dynamic = "force-static";
 
+// The post title is the page's h1, so headings inside a post move down a level.
+const mdxComponents = {
+  h1: (props: ComponentPropsWithoutRef<"h2">) => <h2 {...props} />,
+  h2: (props: ComponentPropsWithoutRef<"h3">) => <h3 {...props} />,
+  h3: (props: ComponentPropsWithoutRef<"h4">) => <h4 {...props} />,
+  Image: BlurImage,
+  Rerenders,
+  Slivers,
+};
+
 const PostLayout = ({ params }: any) => {
   const post = allPosts.find((post) => post.slug === params.slug);
-  const thumbnailPath = post?.image ? `/${params.slug}/${params.slug}.png` : "";
 
   if (!post) {
     return notFound();
@@ -21,49 +34,23 @@ const PostLayout = ({ params }: any) => {
   const MDXContent = useMDXComponent(post.body.code);
 
   return (
-    <main
-      className="flex flex-col justify-center break-words relative flex-1 
-      text-xl my-14 text-dark-primary mobile:py-6 mobile:px-4 mobile:my-12 mobile:text-lg "
-    >
-      {!!thumbnailPath.length ? (
-        <BlurImage
-          width={760}
-          height={400}
-          src={thumbnailPath}
-          alt="thumbnail"
-          aspectRatio="auto 1042 / 401"
-          priority
-          loading="eager"
-        />
-      ) : null}
-      <article className="flex flex-1 mt-8 justify-start items-start flex-col">
-        <p className="text-6xl font-extrabold mobile:text-4xl mobile:font-bold">
-          <Balancer>{post.title}</Balancer>
-        </p>
-        <div className="mt-3 w-full flex justify-between items-center text-dark-secondary mobile:flex-col mobile:justify-start mobile:items-start">
-          <time
-            dateTime={post.date}
-            className="text-lg font-semibold mobile:text-base"
-          >
-            Adarsh Sulegai / {format(parseISO(post.date), "LLLL d, yyyy")}
-          </time>
-          <p className="text-lg font-normal mobile:text-base">
-            {post.readingTime.text} · <ViewCounter slug={params.slug} increment />
-          </p>
-        </div>
-        <div className="flex gap-3 justify-start items-center mt-4 flex-wrap">
-          {post.tags?.map((tag) => (
-            <span
-              key={tag}
-              className="text-lg mobile:text-base font-semibold text-blue-100 bg-sky-600 rounded-2xl px-3 py-0.5 mobile:px-2 "
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className={styles.blog}>
-          <MDXContent components={{ Image: BlurImage }} />
+    <main className={styles.page}>
+      <TableOfContents />
+      <Link href="/blog" className={styles.back}>
+        Blogs
+      </Link>
+      <article>
+        <header className={styles.header}>
+          <h1 className={styles.title}>{post.title}</h1>
+          <div className={styles.meta}>
+            <time dateTime={post.date}>
+              {format(parseISO(post.date), "MMM yyyy")}
+            </time>
+            <ViewCounter slug={params.slug} increment />
+          </div>
+        </header>
+        <div className={styles.prose} data-post-body>
+          <MDXContent components={mdxComponents} />
         </div>
       </article>
     </main>

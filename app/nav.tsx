@@ -36,6 +36,11 @@ const NavItem = ({ href, text, shallow }: NavItemProps) => {
 };
 
 const Navbar = () => {
+  // Blog pages use a narrower column, so the nav lines up with it there.
+  const width = usePathname()?.startsWith("/blog")
+    ? "desktop:w-[540px] mobile:max-w-[572px]"
+    : "desktop:w-[760px]";
+
   return (
     <nav className="sticky top-0 z-50 w-full bg-black/40 backdrop-blur-xl supports-[backdrop-filter]:bg-black/30 shadow-[0_8px_40px_rgba(0,0,0,0.7)]">
       {/* Subtle gradient overlay */}
@@ -47,7 +52,9 @@ const Navbar = () => {
       {/* Glow effect at the bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
-      <div className="relative flex items-center justify-between py-4 mobile:px-4 mobile:py-3 desktop:w-[760px] mx-auto w-full">
+      <div
+        className={`relative flex items-center justify-between py-4 mobile:px-4 mobile:py-3 ${width} mx-auto w-full`}
+      >
         <Link
           className="border border-solid border-transparent font-semibold hover:bg-bg-dark rounded-md transition-all"
           href="/"

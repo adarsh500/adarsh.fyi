@@ -49,6 +49,8 @@ One of the first challenges that i worked on was to reduce the number of re-rend
 The main cause for this was poor localisation of states, i.e. the states were not localised to the components that needed them. This resulted in unnecessary re-renders of components that didn't need to re-render.
 This was so bad that clicking a checkbox on a dropdown would re-render the entire page.
 
+<Rerenders />
+
 This was a great learning experience for me as i got to learn about the various ways to reduce re-renders in React. Over a period of time, i was able to localize the states and reduce the number of re-renders to a great extent.
 Optimisation techniques like `useMemo`, `useCallback` were of great help in this case.
 
@@ -95,22 +97,11 @@ There was already a query builder, but it wasn't performant or readable and was 
 I got a chance to attend a couple of international conferences during my internship.
 I was able to attend [JSConf India](https://jsconf.in/) and [React Nexus](https://reactnexus.com/) in-person both of which were fully sponsored by CloudSEK ✨.
 
-<Image
-  src="/cloudsek-internship/jsconf.jpeg"
-  width={760}
-  height={570}
-  alt="JSConf India"
-  customStyles="mb-12"
-  loading="lazy"
-/>
-
-<Image
-  src="/cloudsek-internship/react-nexus.jpeg"
-  width={760}
-  height={570}
-  alt="React Nexus"
-  loading="lazy"
-  customStyles="mb-12"
+<Slivers
+  photos={[
+    { src: "/cloudsek-internship/jsconf.jpeg", alt: "JSConf India" },
+    { src: "/cloudsek-internship/react-nexus.jpeg", alt: "React Nexus" },
+  ]}
 />
 
 ### Parties 🎉
