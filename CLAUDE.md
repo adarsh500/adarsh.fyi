@@ -22,6 +22,10 @@ Project hooks are configured in `.claude/settings.json`:
 - Each file edited with Edit or Write is auto-fixed with ESLint and formatted with Prettier. Remaining errors are reported back.
 - Every new PR must be reviewed by a separate subagent using the `code-review:code-review` skill, never in the main conversation. A hook on `gh pr create` prompts for this; do the same if you open a PR another way.
 
+## Pull Requests
+
+Don't write a PR summary or description. Create PRs with a clear title and an empty body (`gh pr create --title "..." --body ""`).
+
 ## Environment Variables
 
 Create `.env.local` with:
