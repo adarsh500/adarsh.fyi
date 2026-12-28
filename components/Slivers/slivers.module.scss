@@ -1,0 +1,39 @@
+@import "@styles/mixins";
+
+.figure {
+  margin: 30px 0 34px;
+
+  figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+}
+
+.strip {
+  display: flex;
+  gap: 6px;
+  height: 340px;
+
+  @include mobile {
+    height: 260px;
+  }
+
+  button {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #1b1d20;
+    cursor: pointer;
+    transition: flex-grow 0.65s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+
+  button[aria-pressed="true"] {
+    flex-grow: 9;
+  }
+
+  img {
+    object-fit: cover;
+  }
+}

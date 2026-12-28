@@ -6,8 +6,6 @@ type Blog = {
   title: string;
   date: string;
   description: string;
-  thumbnail: string;
-  tags: string[];
   slug: string;
   rawSlug: string;
   readingTime: {
