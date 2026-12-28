@@ -41,7 +41,9 @@ const PostLayout = ({ params }: any) => {
       </Link>
       <article>
         <header className={styles.header}>
-          <h1 className={styles.title}>{post.title}</h1>
+          <h1 className="text-balance text-3xl font-bold text-dark-primary mobile:text-2xl">
+            {post.title}
+          </h1>
           <div className={styles.meta}>
             <time dateTime={post.date}>
               {format(parseISO(post.date), "MMM yyyy")}

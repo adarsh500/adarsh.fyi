@@ -38,12 +38,6 @@
   }
 }
 
-.title {
-  margin: 0;
-  color: var(--ink);
-  font-weight: 500;
-}
-
 .meta {
   text-align: right;
   white-space: nowrap;
@@ -51,7 +45,7 @@
 }
 
 .list {
-  margin: 0.6rem 0 0;
+  margin: 1.5rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -59,8 +53,9 @@
 .row {
   display: grid;
   grid-template-columns: 1fr auto;
-  column-gap: 1.5rem;
-  padding: 13px 0;
+  align-items: baseline;
+  gap: 2px 1.5rem;
+  padding: 14px 0;
   transition: opacity 0.25s;
 }
 
@@ -85,18 +80,12 @@
 }
 
 .header {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.25rem 1.25rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 2.5rem;
 
   .meta {
     display: flex;
     gap: 1rem;
-  }
-
-  @media (max-width: 480px) {
-    flex-direction: column;
+    margin-top: 0.5rem;
   }
 }
 

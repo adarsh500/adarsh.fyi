@@ -11,12 +11,16 @@ export default function Blog() {
 
   return (
     <main className={`${styles.page} slide-enter-content`}>
-      <h1 className={styles.title}>Blogs</h1>
+      <h1 className="text-5xl font-extrabold text-dark-primary mobile:text-4xl mobile:font-bold">
+        Blogs
+      </h1>
       <ul className={styles.list}>
         {posts.map((post) => (
           <li key={post.slug}>
             <Link href={post.url} className={styles.row}>
-              <h2 className={styles.title}>{post.title}</h2>
+              <h2 className="text-xl font-semibold text-dark-primary mobile:text-lg">
+                {post.title}
+              </h2>
               <time dateTime={post.date} className={styles.meta}>
                 {format(parseISO(post.date), "MMM yyyy")}
               </time>
