@@ -12,63 +12,52 @@ pnpm lint     # ESLint + Prettier check (zero warnings allowed)
 pnpm lint:fix # Auto-fix lint issues and format
 ```
 
+- There is no test suite.
+- `next build` ignores type errors (`typescript.ignoreBuildErrors`), so run `tsc` yourself. It has existing errors in `pages/api/` and `components/CustomLink`.
+
+## Claude Code Automation
+
+Project hooks are configured in `.claude/settings.json`:
+
+- Each file edited with Edit or Write is auto-fixed with ESLint and formatted with Prettier. Remaining errors are reported back.
+- Every new PR must be reviewed by a separate subagent using the `code-review:code-review` skill, never in the main conversation. A hook on `gh pr create` prompts for this; do the same if you open a PR another way.
+
 ## Environment Variables
 
 Create `.env.local` with:
 
 ```
-SPOTIFY_CLIENT_ID=
-SPOTIFY_CLIENT_SECRET=
-SPOTIFY_REFRESH_TOKEN=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
 ```
+
+The Upstash variables back blog view counts and aren't needed in development, where the views API always returns 0.
 
 ## Architecture
 
-**Next.js 14 App Router** personal portfolio/blog. Uses React Server Components by default; client components are explicitly marked with `"use client"`.
+**Next.js 14 App Router** personal portfolio/blog, using React Server Components by default. The root layout (`app/layout.tsx`) puts every page in a 760px container on desktop and sets `revalidate = 0`, so pages render dynamically unless they opt out, as blog posts do with `dynamic = "force-static"`.
 
-### Key directories
+Portfolio content is static data: projects, work experience and the `/more` cards in `components/Content/`, and the `/more/uses` lists in `constants/uses.ts`.
 
-- `app/` — Pages and layouts (App Router). Root layout in `app/layout.tsx` wraps all pages with a 760px max-width container.
-- `components/` — Reusable UI components. Each component lives in its own subdirectory.
-- `components/Content/` — Static data (projects and work experience) defined as TypeScript arrays — edit these to update portfolio content.
-- `posts/` — Blog content as MDX files. Processed by Contentlayer; each post needs `title`, `date`, and `description` frontmatter.
-- `utils/spotify.ts` — Spotify Web API calls for NowPlaying and TopTracks features.
-- `types/shared.ts` — Shared TypeScript types.
+### Blog
 
-### Path aliases (tsconfig)
+To add a post, create `posts/<slug>.mdx` with `title`, `date` and `description` frontmatter. Contentlayer (`contentlayer.config.ts`) derives `slug`, `url` and `readingTime`, and generates `.contentlayer/generated/` during `pnpm dev` or `pnpm build`; don't edit that output. Pages import posts from `contentlayer/generated`.
 
-```
-@components/*  →  components/*
-@styles/*      →  styles/*
-@utils/*       →  utils/*
-@types/*       →  types/*
-@icons/*       →  assets/icons/*
-```
+- **MDX components:** a custom component must be added to `mdxComponents` in `app/blog/[slug]/page.tsx` before posts can use it. The root `mdx-components.tsx` is not used by Contentlayer and has no effect on posts.
+- **Headings:** the page title is the `h1`, so `mdxComponents` moves headings in a post down one level (`#` renders as `h2`).
+- **Table of contents:** `components/TableOfContents` builds itself in the browser from the rendered headings, so it depends on the heading ids from `rehype-slug` and that level shift.
+- **Styling:** posts are styled by `app/blog/blog.module.scss`, not Tailwind typography classes.
+- **View counts:** `ViewCounter` calls `app/api/views/[slug]/route.ts`, which stores counts in Redis under `blog:views:<slug>`. Post pages increment (POST); the blog list only reads (GET). Renaming a post's file resets its count.
+
+`content/snippets/` is outside Contentlayer's `posts/` directory and isn't rendered; `/more/snippets` is an empty placeholder.
 
 ### Styling
 
-Tailwind CSS + SCSS. Global styles in `styles/globals.scss`, mixins in `styles/mixins.scss`. Custom Tailwind config defines dark theme colors (`dark-primary`, `dark-secondary`), orange accent variants, and animations (`fadeInDown`, `fadeInUp`, `float`, `gradient`).
+Tailwind CSS plus SCSS (`styles/globals.scss`, `styles/mixins.scss`, and per-component modules). The site is always dark.
 
-**Custom responsive breakpoints** (not standard Tailwind):
+- **Breakpoints replace Tailwind's defaults**, so `sm:`, `md:` and `lg:` don't exist. Use `mobile:` (max-width 1024px) and `desktop:` (min-width 1024px).
+- `dark-primary` and `dark-secondary` are _text_ colors for the dark theme (white and light gray), not backgrounds.
+- Tailwind runs with `important: true`, so utilities override SCSS module rules.
+- **Staggered entrance:** direct children of a `slide-enter-content` element animate in sequence. Delays are defined per `nth-child` in `globals.scss`. `components/PageLayout` applies this along with the standard page title and spacing.
 
-- `mobile:` — max-width 1024px (targets mobile/tablet, applied downward)
-- `desktop:` — 1024px and up
-
-**Staggered entrance animations:** Wrap a container with `slide-enter-content` class; children automatically receive increasing animation delays via CSS custom properties (`--stagger`, `--delay: 120ms`). Used on every main page.
-
-### Blog posts
-
-Adding a new post: create `posts/<slug>.mdx` with the required frontmatter. Contentlayer auto-generates the URL and slug. Syntax highlighting uses `github-dark` theme via `rehype-pretty-code`. Reading time is computed automatically.
-
-### Content generation
-
-Contentlayer generates types and data into `.contentlayer/generated/` — don't edit these files directly. Run `pnpm dev` or `pnpm build` to regenerate after adding/editing posts.
-
-### Client vs Server components
-
-Only two components are client-side by necessity:
-
-- `app/nav.tsx` — needs `usePathname()` for active route detection
-- `components/ClientWrapper.tsx` — wraps Vercel Analytics, Speed Insights, and the progress bar
-
-Spotify data fetching (`getNowPlaying`, `getTopTracks`) is done server-side with ISR revalidation (10s and 1h respectively). Blog post pages use `dynamic = "force-static"`.
+Path aliases (`@components/*`, `@icons/*` → `assets/icons/*`, etc.) are defined in `tsconfig.json`.
