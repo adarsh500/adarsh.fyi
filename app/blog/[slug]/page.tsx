@@ -1,37 +1,41 @@
-import BlurImage from "@components/BlurImage";
-import Rerenders from "@components/Rerenders";
-import Slivers from "@components/Slivers";
-import TableOfContents from "@components/TableOfContents";
-import ViewCounter from "@components/ViewCounter";
-import { allPosts } from "contentlayer/generated";
-import { format, parseISO } from "date-fns";
-import { Metadata } from "next";
-import { useMDXComponent } from "next-contentlayer/hooks";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ComponentPropsWithoutRef } from "react";
-import styles from "../blog.module.scss";
+import BlurImage from '@components/BlurImage';
+import Rerenders from '@components/Rerenders';
+import Slivers from '@components/Slivers';
+import TableOfContents from '@components/TableOfContents';
+import ViewCounter from '@components/ViewCounter';
+import {allPosts} from 'contentlayer/generated';
+import {format, parseISO} from 'date-fns';
+import {Metadata} from 'next';
+import {useMDXComponent} from 'next-contentlayer/hooks';
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import {ComponentPropsWithoutRef} from 'react';
+import styles from '../blog.module.scss';
 
-export const dynamic = "force-static";
+export const dynamic = 'force-static';
 
 // The post title is the page's h1, so headings inside a post move down a level.
 const mdxComponents = {
-  h1: (props: ComponentPropsWithoutRef<"h2">) => <h2 {...props} />,
-  h2: (props: ComponentPropsWithoutRef<"h3">) => <h3 {...props} />,
-  h3: (props: ComponentPropsWithoutRef<"h4">) => <h4 {...props} />,
+  h1: (props: ComponentPropsWithoutRef<'h2'>) => <h2 {...props} />,
+  h2: (props: ComponentPropsWithoutRef<'h3'>) => <h3 {...props} />,
+  h3: (props: ComponentPropsWithoutRef<'h4'>) => <h4 {...props} />,
   Image: BlurImage,
   Rerenders,
   Slivers,
 };
 
-const PostLayout = ({ params }: any) => {
+const PostBody = ({code}: {code: string}) => {
+  const MDXContent = useMDXComponent(code);
+
+  return <MDXContent components={mdxComponents} />;
+};
+
+const PostLayout = ({params}: any) => {
   const post = allPosts.find((post) => post.slug === params.slug);
 
   if (!post) {
     return notFound();
   }
-
-  const MDXContent = useMDXComponent(post.body.code);
 
   return (
     <main className={styles.page}>
@@ -46,13 +50,13 @@ const PostLayout = ({ params }: any) => {
           </h1>
           <div className={styles.meta}>
             <time dateTime={post.date}>
-              {format(parseISO(post.date), "MMM yyyy")}
+              {format(parseISO(post.date), 'MMM yyyy')}
             </time>
             <ViewCounter slug={params.slug} increment />
           </div>
         </header>
         <div className={styles.prose} data-post-body>
-          <MDXContent components={mdxComponents} />
+          <PostBody code={post.body.code} />
         </div>
       </article>
     </main>
@@ -75,7 +79,7 @@ export async function generateMetadata({
     return;
   }
 
-  const { title, description } = post;
+  const {title, description} = post;
 
   return {
     title,

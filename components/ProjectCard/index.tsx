@@ -1,6 +1,6 @@
-import LinkWithHover from "@components/LinkWithHover";
-import { LuGlobe } from "react-icons/lu";
-import { VscGithubInverted } from "react-icons/vsc";
+import LinkWithHover from '@components/LinkWithHover';
+import {LuGlobe} from 'react-icons/lu';
+import {VscGithubInverted} from 'react-icons/vsc';
 
 type ProjectProps = {
   title: string;
@@ -12,7 +12,7 @@ type ProjectProps = {
 };
 
 const ProjectCard = (props: ProjectProps) => {
-  const { title, link, description, githubUrl } = props;
+  const {title, link, description, githubUrl} = props;
 
   return (
     <div className="slide-enter-content group flex flex-col mr-9 min-h-min w-[calc(50%-18px)] rounded-md border border-solid border-border-dark bg-bg-dark shadow-soft-elev ring-1 ring-white/5 hover:ring-white/15 z-[1] mobile:w-full mobile:flex-row mobile:mr-0 mobile:mb-8 even:mr-0 hover:transition-all hover:duration-300 hover:ease-in-out">

@@ -1,6 +1,5 @@
-import Link from "next/link";
-import PageLayout from "@components/PageLayout";
-import LinkWithHover from "@components/LinkWithHover";
+import PageLayout from '@components/PageLayout';
+import LinkWithHover from '@components/LinkWithHover';
 
 const Home = () => (
   <PageLayout title="About Me">
@@ -11,7 +10,7 @@ const Home = () => (
     >
       <Paragraph>
         I'm a 23 y/o frontend engineer from Bangalore, India. I'm currently
-        working as a Software Development Engineer 1 at{" "}
+        working as a Software Development Engineer 1 at{' '}
         <LinkWithHover href="https://rubrik.com/">Rubrik</LinkWithHover>.
       </Paragraph>
 
@@ -47,8 +46,8 @@ const Home = () => (
 
       <Paragraph>
         I tend to spend my free time working on some hobby projects like this
-        site or{" "}
-        <LinkWithHover href="https://mark3.vercel.app">Mark</LinkWithHover>{" "}
+        site or{' '}
+        <LinkWithHover href="https://mark3.vercel.app">Mark</LinkWithHover>{' '}
         contributing to open source or reading tech blogs.
       </Paragraph>
 
@@ -74,18 +73,6 @@ const Paragraph = (props: any) => {
     <p className="mt-8 leading-9 mobile:mt-8 mobile:text-lg text-balance">
       {props.children}
     </p>
-  );
-};
-
-const CustomLink = (props: any) => {
-  return (
-    <Link
-      href={props.href}
-      target="_blank"
-      className="font-medium underline decoration-zinc-700 underline-offset-6 hover:decoration-zinc-300 hover:underline-offset-4 transition-all duration-300 ease-in-out und"
-    >
-      {props.children}
-    </Link>
   );
 };
 

@@ -1,10 +1,10 @@
-import MusicBars from "@components/MusicBars";
-import { SiSpotify } from "react-icons/si";
-import { getNowPlaying } from "@utils/spotify";
+import MusicBars from '@components/MusicBars';
+import {SiSpotify} from 'react-icons/si';
+import {getNowPlaying} from '@utils/spotify';
 
 const NowPlaying = async () => {
   const currentTrack = await getNowPlaying();
-  const { songUrl, artist, title, isPlaying } = currentTrack;
+  const {songUrl, artist, title, isPlaying} = currentTrack;
 
   if (!isPlaying) {
     return (

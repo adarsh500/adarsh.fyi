@@ -1,8 +1,8 @@
-import { allPosts } from "contentlayer/generated";
-import { format, parseISO } from "date-fns";
-import Link from "next/link";
-import ViewCounter from "@components/ViewCounter";
-import styles from "./blog.module.scss";
+import {allPosts} from 'contentlayer/generated';
+import {format, parseISO} from 'date-fns';
+import Link from 'next/link';
+import ViewCounter from '@components/ViewCounter';
+import styles from './blog.module.scss';
 
 export default function Blog() {
   const posts = [...allPosts].sort(
@@ -22,7 +22,7 @@ export default function Blog() {
                 {post.title}
               </h2>
               <time dateTime={post.date} className={styles.meta}>
-                {format(parseISO(post.date), "MMM yyyy")}
+                {format(parseISO(post.date), 'MMM yyyy')}
               </time>
               <p>{post.description}</p>
               <span className={styles.meta}>

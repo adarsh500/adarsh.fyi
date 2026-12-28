@@ -8,12 +8,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev      # Dev server on port 4000 (Turbo enabled)
 pnpm build    # Production build
 pnpm start    # Start production server
-pnpm lint     # ESLint
+pnpm lint     # ESLint + Prettier check (zero warnings allowed)
+pnpm lint:fix # Auto-fix lint issues and format
 ```
 
 ## Environment Variables
 
 Create `.env.local` with:
+
 ```
 SPOTIFY_CLIENT_ID=
 SPOTIFY_CLIENT_SECRET=
@@ -48,6 +50,7 @@ SPOTIFY_REFRESH_TOKEN=
 Tailwind CSS + SCSS. Global styles in `styles/globals.scss`, mixins in `styles/mixins.scss`. Custom Tailwind config defines dark theme colors (`dark-primary`, `dark-secondary`), orange accent variants, and animations (`fadeInDown`, `fadeInUp`, `float`, `gradient`).
 
 **Custom responsive breakpoints** (not standard Tailwind):
+
 - `mobile:` — max-width 1024px (targets mobile/tablet, applied downward)
 - `desktop:` — 1024px and up
 
@@ -64,6 +67,7 @@ Contentlayer generates types and data into `.contentlayer/generated/` — don't 
 ### Client vs Server components
 
 Only two components are client-side by necessity:
+
 - `app/nav.tsx` — needs `usePathname()` for active route detection
 - `components/ClientWrapper.tsx` — wraps Vercel Analytics, Speed Insights, and the progress bar
 

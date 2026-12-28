@@ -1,4 +1,4 @@
-@import "@styles/mixins";
+@import '@styles/mixins';
 
 $ease: 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
 
@@ -36,7 +36,7 @@ $ease: 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
     transition: color 0.2s;
 
     &::before {
-      content: "";
+      content: '';
       position: absolute;
       top: 14px;
       left: 0;

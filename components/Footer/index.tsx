@@ -1,29 +1,29 @@
-import NowPlaying from "@components/NowPlaying";
-import Link from "next/link";
-import { FaLinkedinIn } from "react-icons/fa";
-import { MdMail } from "react-icons/md";
-import { RiTwitterXLine } from "react-icons/ri";
-import { VscGithubInverted } from "react-icons/vsc";
+import NowPlaying from '@components/NowPlaying';
+import Link from 'next/link';
+import {FaLinkedinIn} from 'react-icons/fa';
+import {MdMail} from 'react-icons/md';
+import {RiTwitterXLine} from 'react-icons/ri';
+import {VscGithubInverted} from 'react-icons/vsc';
 
 export const links = [
   {
-    name: "Github",
-    url: "https://github.com/adarsh500",
+    name: 'Github',
+    url: 'https://github.com/adarsh500',
     icon: VscGithubInverted,
   },
   {
-    name: "Email",
-    url: "mailto:adarshsulegai50@gmail.com",
+    name: 'Email',
+    url: 'mailto:adarshsulegai50@gmail.com',
     icon: MdMail,
   },
   {
-    name: "Twitter",
-    url: "https://twitter.com/adarshsulegai50",
+    name: 'Twitter',
+    url: 'https://twitter.com/adarshsulegai50',
     icon: RiTwitterXLine,
   },
   {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/adarsh-sulegai/",
+    name: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/adarsh-sulegai/',
     icon: FaLinkedinIn,
   },
 ];
@@ -37,11 +37,17 @@ const Footer = () => {
     >
       <div className="flex justify-start">
         {links.map((link, index) => {
-          const { name, url, icon } = link;
+          const {name, url, icon} = link;
           return (
-            <Link key={index} href={url} target="_blank" className="fill-white">
+            <Link
+              key={index}
+              href={url}
+              target="_blank"
+              aria-label={name}
+              className="fill-white"
+            >
               {icon({
-                className: "h-5 w-5 align-middle mr-9 fill-white",
+                className: 'h-5 w-5 align-middle mr-9 fill-white',
               })}
             </Link>
           );

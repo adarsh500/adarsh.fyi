@@ -1,11 +1,11 @@
-import React from "react";
-import { Track } from "../../types/shared";
+import React from 'react';
+import {Track} from '../../types/shared';
 
 interface TrackItem {
   track: Track;
 }
 
-const TrackItem = ({ track }: TrackItem) => {
+const TrackItem = ({track}: TrackItem) => {
   return (
     <div>
       <a className="flex flex-col hover:underline" href={track.songUrl}>
@@ -17,7 +17,7 @@ const TrackItem = ({ track }: TrackItem) => {
 };
 
 const TopTracks = async () => {
-  const res = await fetch("api/getTopTracks");
+  const res = await fetch('api/getTopTracks');
   const data = await res.json();
 
   return (
