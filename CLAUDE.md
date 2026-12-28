@@ -29,7 +29,7 @@ SPOTIFY_REFRESH_TOKEN=
 - `app/` — Pages and layouts (App Router). Root layout in `app/layout.tsx` wraps all pages with a 760px max-width container.
 - `components/` — Reusable UI components. Each component lives in its own subdirectory.
 - `components/Content/` — Static data (projects and work experience) defined as TypeScript arrays — edit these to update portfolio content.
-- `posts/` — Blog content as MDX files. Processed by Contentlayer; each post needs `title`, `date`, `description`, and `tags` frontmatter.
+- `posts/` — Blog content as MDX files. Processed by Contentlayer; each post needs `title`, `date`, and `description` frontmatter.
 - `utils/spotify.ts` — Spotify Web API calls for NowPlaying and TopTracks features.
 - `types/shared.ts` — Shared TypeScript types.
 
