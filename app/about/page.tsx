@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import PageLayout from '@components/PageLayout';
 import LinkWithHover from '@components/LinkWithHover';
 
@@ -74,18 +73,6 @@ const Paragraph = (props: any) => {
     <p className="mt-8 leading-9 mobile:mt-8 mobile:text-lg text-balance">
       {props.children}
     </p>
-  );
-};
-
-const CustomLink = (props: any) => {
-  return (
-    <Link
-      href={props.href}
-      target="_blank"
-      className="font-medium underline decoration-zinc-700 underline-offset-6 hover:decoration-zinc-300 hover:underline-offset-4 transition-all duration-300 ease-in-out und"
-    >
-      {props.children}
-    </Link>
   );
 };
 

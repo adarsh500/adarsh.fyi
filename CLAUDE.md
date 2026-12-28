@@ -8,7 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 pnpm dev      # Dev server on port 4000 (Turbo enabled)
 pnpm build    # Production build
 pnpm start    # Start production server
-pnpm lint     # ESLint
+pnpm lint     # ESLint + Prettier check (zero warnings allowed)
+pnpm lint:fix # Auto-fix lint issues and format
 ```
 
 ## Environment Variables

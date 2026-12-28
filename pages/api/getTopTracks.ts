@@ -1,7 +1,10 @@
 import {NextApiRequest, NextApiResponse} from 'next';
 import {getTopTracks} from '../../utils/spotify';
 
-export default async (req: NextApiRequest, res: NextApiResponse) => {
+export default async function topTracksHandler(
+  _req: NextApiRequest,
+  res: NextApiResponse
+) {
   const response = await getTopTracks();
   const {items} = await response.json();
 
@@ -22,4 +25,4 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     );
 
   return res.status(200).json({tracks});
-};
+}

@@ -1,6 +1,3 @@
-import Cal from '@icons/Cal';
-import Mark from '@icons/Mark';
-
 export const projects = [
   {
     title: 'Mark',

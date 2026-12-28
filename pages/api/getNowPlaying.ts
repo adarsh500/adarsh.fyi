@@ -1,7 +1,10 @@
 import {NextApiRequest, NextApiResponse} from 'next';
 import {getNowPlaying} from '../../utils/spotify';
 
-export default async (req: NextApiRequest, res: NextApiResponse) => {
+export default async function nowPlayingHandler(
+  _req: NextApiRequest,
+  res: NextApiResponse
+) {
   const response = await getNowPlaying();
 
   if (response.status === 204 || response.status > 400) {
@@ -26,4 +29,4 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     songUrl,
     title,
   });
-};
+}

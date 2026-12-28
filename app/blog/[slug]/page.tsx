@@ -24,14 +24,18 @@ const mdxComponents = {
   Slivers,
 };
 
+const PostBody = ({code}: {code: string}) => {
+  const MDXContent = useMDXComponent(code);
+
+  return <MDXContent components={mdxComponents} />;
+};
+
 const PostLayout = ({params}: any) => {
   const post = allPosts.find((post) => post.slug === params.slug);
 
   if (!post) {
     return notFound();
   }
-
-  const MDXContent = useMDXComponent(post.body.code);
 
   return (
     <main className={styles.page}>
@@ -52,7 +56,7 @@ const PostLayout = ({params}: any) => {
           </div>
         </header>
         <div className={styles.prose} data-post-body>
-          <MDXContent components={mdxComponents} />
+          <PostBody code={post.body.code} />
         </div>
       </article>
     </main>

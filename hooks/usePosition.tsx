@@ -14,7 +14,7 @@ const usePosition = () => {
     return () => {
       document.removeEventListener('scroll', handleScroll);
     };
-  }, []);
+  }, [handleScroll]);
 
   return position;
 };

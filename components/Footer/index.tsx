@@ -39,7 +39,13 @@ const Footer = () => {
         {links.map((link, index) => {
           const {name, url, icon} = link;
           return (
-            <Link key={index} href={url} target="_blank" className="fill-white">
+            <Link
+              key={index}
+              href={url}
+              target="_blank"
+              aria-label={name}
+              className="fill-white"
+            >
               {icon({
                 className: 'h-5 w-5 align-middle mr-9 fill-white',
               })}

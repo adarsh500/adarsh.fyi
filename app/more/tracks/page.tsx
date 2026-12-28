@@ -41,6 +41,7 @@ export default async function Tracks() {
                 className="w-full flex justify-start items-center my-4"
                 key={index}
               >
+                {/* eslint-disable-next-line @next/next/no-img-element -- small, pre-sized Spotify thumbnails */}
                 <img
                   className="w-20 h-20 rounded-lg mr-4 object-cover aspect-square mobile:w-16 mobile:h-16"
                   src={track.album.images[0].url}
