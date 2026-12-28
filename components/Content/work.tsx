@@ -6,7 +6,7 @@ import Rubrik from '@icons/Rubrik';
 export const work = [
   {
     company: 'Rubrik',
-    role: 'SDE 1 (frontend)',
+    role: 'SWE 2 (frontend)',
     location: 'Bangalore',
     duration: "Oct '24 - Present",
     shortDuration: `Oct '24 - Present`,
