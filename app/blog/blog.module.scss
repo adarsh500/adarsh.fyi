@@ -162,6 +162,7 @@
   // An aside, in smaller text under the line it belongs to.
   small {
     display: block;
+    margin-top: 4px;
     color: var(--faint);
     font-size: 13.5px;
     line-height: 1.5;
@@ -171,7 +172,7 @@
   ol {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 14px;
     margin: 0 0 18px;
     padding-left: 1rem;
   }
@@ -186,6 +187,15 @@
 
   li {
     padding-left: 0.6rem;
+    text-wrap: pretty;
+
+    > p {
+      margin: 0;
+    }
+
+    > p + p {
+      margin-top: 12px;
+    }
   }
 
   blockquote {
