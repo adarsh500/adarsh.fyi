@@ -13,7 +13,7 @@
   margin: 0 auto;
   padding: 4rem 0 10rem;
   color: var(--soft);
-  font-size: 15.5px;
+  font-size: 17px;
   line-height: 1.62;
 
   @include mobile {
@@ -153,7 +153,7 @@
     display: block;
     margin-top: 4px;
     color: var(--faint);
-    font-size: 13.5px;
+    font-size: 15px;
     line-height: 1.5;
   }
 
@@ -205,7 +205,7 @@
 
   [data-rehype-pretty-code-title] {
     margin-bottom: 8px;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   pre {
@@ -213,8 +213,8 @@
     padding: 1rem;
     border: 1px solid var(--line);
     border-radius: 4px;
-    font-size: 14px;
-    line-height: 24px;
+    font-size: 15px;
+    line-height: 26px;
 
     code {
       padding: 0;
