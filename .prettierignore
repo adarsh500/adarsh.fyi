@@ -1,8 +1,7 @@
-# Ignore artifacts:
+.next
+.contentlayer
 build
 coverage
-
-**/.git
-**/.svn
-**/.hg
-**/node_modules
+out
+next-env.d.ts
+pnpm-lock.yaml

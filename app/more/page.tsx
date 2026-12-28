@@ -1,6 +1,6 @@
-import { more } from "@components/Content/more";
-import Card from "@components/Card";
-import PageLayout from "@components/PageLayout";
+import {more} from '@components/Content/more';
+import Card from '@components/Card';
+import PageLayout from '@components/PageLayout';
 
 const More = () => (
   <PageLayout title="More">

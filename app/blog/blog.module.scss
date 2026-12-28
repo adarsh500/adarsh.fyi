@@ -1,4 +1,4 @@
-@import "@styles/mixins";
+@import '@styles/mixins';
 
 .page {
   --ink: #f1f1f0;
@@ -114,7 +114,7 @@
     gap: 14px;
 
     &::after {
-      content: "";
+      content: '';
       flex: 1;
       height: 1px;
       background: var(--line);
@@ -167,7 +167,7 @@
   }
 
   ul {
-    list-style-type: "-";
+    list-style-type: '-';
   }
 
   ol {

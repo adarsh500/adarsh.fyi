@@ -1,13 +1,13 @@
-import BlogCard from "@components/BlogCard";
-import { projects } from "@components/Content/projects";
-import { work } from "@components/Content/work";
-import Experience from "@components/Experience";
-import Hero from "@components/Hero";
-import NowPlaying from "@components/NowPlaying";
-import ProjectCard from "@components/ProjectCard";
-import Section from "@components/Section";
-import { allPosts } from "contentlayer/generated";
-import { Suspense } from "react";
+import BlogCard from '@components/BlogCard';
+import {projects} from '@components/Content/projects';
+import {work} from '@components/Content/work';
+import Experience from '@components/Experience';
+import Hero from '@components/Hero';
+import NowPlaying from '@components/NowPlaying';
+import ProjectCard from '@components/ProjectCard';
+import Section from '@components/Section';
+import {allPosts} from 'contentlayer/generated';
+import {Suspense} from 'react';
 
 const Home = () => (
   <div className="slide-enter-content">

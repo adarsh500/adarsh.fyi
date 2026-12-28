@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { format, parseISO } from "date-fns";
-import ViewCounter from "@components/ViewCounter";
+import Link from 'next/link';
+import {format, parseISO} from 'date-fns';
+import ViewCounter from '@components/ViewCounter';
 
 type Blog = {
   title: string;
@@ -14,7 +14,7 @@ type Blog = {
 };
 
 const BlogCard = (props: Blog) => {
-  const { title, date, description, slug, rawSlug, readingTime } = props;
+  const {title, date, description, slug, rawSlug, readingTime} = props;
 
   return (
     <Link
@@ -29,7 +29,7 @@ const BlogCard = (props: Blog) => {
           {description}
         </p>
         <p className="mt-4 text-base line-clamp-2 text-dark-secondary">
-          {format(parseISO(date), "LLLL d, yyyy")}
+          {format(parseISO(date), 'LLLL d, yyyy')}
           &nbsp;&#8901;&nbsp;
           {readingTime.text}
           &nbsp;&#8901;&nbsp;

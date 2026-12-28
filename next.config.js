@@ -1,22 +1,22 @@
-const { withContentlayer } = require("next-contentlayer");
+const {withContentlayer} = require('next-contentlayer');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ["i.scdn.co", "og-image.vercel.app"],
+    domains: ['i.scdn.co', 'og-image.vercel.app'],
   },
   optimizeFonts: true,
   experimental: {
-    cssChunking: "strict",
+    cssChunking: 'strict',
     turbo: {
       resolveExtensions: [
-        ".mdx",
-        ".tsx",
-        ".ts",
-        ".jsx",
-        ".js",
-        ".mjs",
-        ".json",
+        '.mdx',
+        '.tsx',
+        '.ts',
+        '.jsx',
+        '.js',
+        '.mjs',
+        '.json',
       ],
     },
   },

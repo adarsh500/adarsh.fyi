@@ -1,5 +1,5 @@
-"use client";
-import { useCallback, useEffect, useState } from "react";
+'use client';
+import {useCallback, useEffect, useState} from 'react';
 
 const usePosition = () => {
   const [position, setPosition] = useState<number>(0);
@@ -9,10 +9,10 @@ const usePosition = () => {
   }, []);
 
   useEffect(() => {
-    document.addEventListener("scroll", handleScroll);
+    document.addEventListener('scroll', handleScroll);
 
     return () => {
-      document.removeEventListener("scroll", handleScroll);
+      document.removeEventListener('scroll', handleScroll);
     };
   }, []);
 

@@ -14,6 +14,7 @@ pnpm lint     # ESLint
 ## Environment Variables
 
 Create `.env.local` with:
+
 ```
 SPOTIFY_CLIENT_ID=
 SPOTIFY_CLIENT_SECRET=
@@ -48,6 +49,7 @@ SPOTIFY_REFRESH_TOKEN=
 Tailwind CSS + SCSS. Global styles in `styles/globals.scss`, mixins in `styles/mixins.scss`. Custom Tailwind config defines dark theme colors (`dark-primary`, `dark-secondary`), orange accent variants, and animations (`fadeInDown`, `fadeInUp`, `float`, `gradient`).
 
 **Custom responsive breakpoints** (not standard Tailwind):
+
 - `mobile:` — max-width 1024px (targets mobile/tablet, applied downward)
 - `desktop:` — 1024px and up
 
@@ -64,6 +66,7 @@ Contentlayer generates types and data into `.contentlayer/generated/` — don't 
 ### Client vs Server components
 
 Only two components are client-side by necessity:
+
 - `app/nav.tsx` — needs `usePathname()` for active route detection
 - `components/ClientWrapper.tsx` — wraps Vercel Analytics, Speed Insights, and the progress bar
 

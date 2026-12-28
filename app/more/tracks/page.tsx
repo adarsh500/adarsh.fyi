@@ -1,4 +1,4 @@
-import { getTopTracks } from "@utils/spotify";
+import {getTopTracks} from '@utils/spotify';
 
 type Album = {
   url: string;
@@ -34,7 +34,7 @@ export default async function Tracks() {
           {tracks?.map((track, index: number) => {
             const artists = track.artists
               .map((artist) => artist.name)
-              .join(", ");
+              .join(', ');
             return (
               <a
                 href={track.external_urls.spotify}

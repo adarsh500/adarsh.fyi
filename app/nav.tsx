@@ -1,6 +1,6 @@
-"use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+'use client';
+import Link from 'next/link';
+import {usePathname} from 'next/navigation';
 
 type NavItemProps = {
   href: string;
@@ -8,10 +8,10 @@ type NavItemProps = {
   shallow?: boolean;
 };
 
-const NavItem = ({ href, text, shallow }: NavItemProps) => {
+const NavItem = ({href, text, shallow}: NavItemProps) => {
   const pathname = usePathname();
   const isActive =
-    href === "/" ? pathname === href : pathname?.startsWith(href);
+    href === '/' ? pathname === href : pathname?.startsWith(href);
 
   return (
     <Link
@@ -24,8 +24,8 @@ const NavItem = ({ href, text, shallow }: NavItemProps) => {
         underline decoration-white/20 underline-offset-6 [text-underline-position:from-font]
         ${
           isActive
-            ? "text-dark-primary decoration-white/40 underline-offset-4"
-            : "text-dark-secondary hover:text-dark-primary hover:decoration-white/40 hover:underline-offset-4"
+            ? 'text-dark-primary decoration-white/40 underline-offset-4'
+            : 'text-dark-secondary hover:text-dark-primary hover:decoration-white/40 hover:underline-offset-4'
         }
       `}
       shallow={shallow}
@@ -37,9 +37,9 @@ const NavItem = ({ href, text, shallow }: NavItemProps) => {
 
 const Navbar = () => {
   // Blog pages use a narrower column, so the nav lines up with it there.
-  const width = usePathname()?.startsWith("/blog")
-    ? "desktop:w-[540px] mobile:max-w-[572px]"
-    : "desktop:w-[760px]";
+  const width = usePathname()?.startsWith('/blog')
+    ? 'desktop:w-[540px] mobile:max-w-[572px]'
+    : 'desktop:w-[760px]';
 
   return (
     <nav className="sticky top-0 z-50 w-full bg-black/40 backdrop-blur-xl supports-[backdrop-filter]:bg-black/30 shadow-[0_8px_40px_rgba(0,0,0,0.7)]">

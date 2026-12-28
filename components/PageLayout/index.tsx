@@ -3,7 +3,7 @@ type PageLayoutProps = {
   children: React.ReactNode;
 };
 
-const PageLayout = ({ title, children }: PageLayoutProps) => {
+const PageLayout = ({title, children}: PageLayoutProps) => {
   return (
     <main
       className="slide-enter-content flex justify-start items-start flex-col break-words text-xl text-left 

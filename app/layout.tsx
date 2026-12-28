@@ -1,16 +1,16 @@
-import ClientWrapper from "@components/ClientWrapper";
-import { Manrope } from "next/font/google";
-import { Metadata } from "next/types";
-import { Suspense } from "react";
-import "../styles/globals.scss";
-import Navbar from "./nav";
+import ClientWrapper from '@components/ClientWrapper';
+import {Manrope} from 'next/font/google';
+import {Metadata} from 'next/types';
+import {Suspense} from 'react';
+import '../styles/globals.scss';
+import Navbar from './nav';
 
 type LayoutProps = {
   children: React.ReactNode;
   params?: string;
 };
 
-const manrope = Manrope({ subsets: ["latin"] });
+const manrope = Manrope({subsets: ['latin']});
 
 export default function RootLayout(props: LayoutProps) {
   return (
@@ -31,10 +31,10 @@ export default function RootLayout(props: LayoutProps) {
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Adarsh Sulegai",
+  title: 'Adarsh Sulegai',
   description:
-    "Adarsh Sulegai is a frontend engineer based in Bangalore, India.",
+    'Adarsh Sulegai is a frontend engineer based in Bangalore, India.',
   icons: {
-    icon: "/_next/static/media/metadata/favicon.svg",
+    icon: '/_next/static/media/metadata/favicon.svg',
   },
 };

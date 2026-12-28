@@ -1,7 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import "./mixins.scss";
+@import './mixins.scss';
 
 @keyframes barprogress {
   0% {
@@ -57,7 +57,7 @@
   }
 }
 
-[data-animation-controller="false"] [data-animate] {
+[data-animation-controller='false'] [data-animate] {
   animation: none;
 }
 

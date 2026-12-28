@@ -1,7 +1,7 @@
-import Link from "next/link";
+import Link from 'next/link';
 
 const LinkWithAnimation = (props) => {
-  const { name, link, href, description } = props;
+  const {name, link, href, description} = props;
   return (
     <span className="flex gap-2">
       <Link

@@ -1,8 +1,8 @@
-import BlurImage from "@components/BlurImage";
-import LinkWithAnimation from "@components/CustomLink";
-import PageLayout from "@components/PageLayout";
-import { CONFIGS, HARDWARE, SOFTWARE } from "constants/uses";
-import image from "../../../assets/images/setup.jpg";
+import BlurImage from '@components/BlurImage';
+import LinkWithAnimation from '@components/CustomLink';
+import PageLayout from '@components/PageLayout';
+import {CONFIGS, HARDWARE, SOFTWARE} from 'constants/uses';
+import image from '../../../assets/images/setup.jpg';
 
 type Tool = {
   key: string;
@@ -17,13 +17,13 @@ type ToolsListProps = {
 };
 
 const ToolsList = (props: ToolsListProps) => {
-  const { subTitle, items } = props;
+  const {subTitle, items} = props;
   return (
     <div>
       <h2 className="animate-fadeInUp text-2xl font-semibold">{subTitle}</h2>
       <ul className="slide-enter-content ml-4 my-6 mobile:ml-2 flex flex-col justify-start gap-4 mobile:gap-2 mobile:my-8 w-full list-none marker:text-zinc-500 text-xl">
         {items.map((item) => {
-          const { key, name, link } = item;
+          const {key, name, link} = item;
 
           return (
             <li

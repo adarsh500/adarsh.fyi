@@ -1,6 +1,6 @@
-import { links } from "@components/Footer";
-import LinkWithHover from "@components/LinkWithHover";
-import Link from "next/link";
+import {links} from '@components/Footer';
+import LinkWithHover from '@components/LinkWithHover';
+import Link from 'next/link';
 
 const Hero = () => {
   return (
@@ -21,7 +21,7 @@ const Hero = () => {
           </p>
           <p className="slide-enter-content text-balance mobile:text-wrap text-left mt-4 text-xl leading-9 font-normal text-dark-primary/90 mobile:text-lg mobile:leading-8 mobile:w-[100%]">
             A frontend developer who loves crafting rich and seamless
-            experiences for the web. Currently working as a frontend engineer at{" "}
+            experiences for the web. Currently working as a frontend engineer at{' '}
             <LinkWithHover href="https://www.rubrik.com/">Rubrik</LinkWithHover>
           </p>
         </div>
@@ -29,7 +29,7 @@ const Hero = () => {
 
       <div className="flex justify-start items-center gap-4">
         {links.map((link, index) => {
-          const { name, url, icon } = link;
+          const {name, url, icon} = link;
           return (
             <Link
               key={index}
@@ -40,7 +40,7 @@ const Hero = () => {
             >
               {icon({
                 className:
-                  "h-5 w-5 align-middle fill-white opacity-90 transition-all group-hover:opacity-100 group-hover:scale-110 group-hover:fill-accent-orange focus-visible:scale-101",
+                  'h-5 w-5 align-middle fill-white opacity-90 transition-all group-hover:opacity-100 group-hover:scale-110 group-hover:fill-accent-orange focus-visible:scale-101',
               })}
               <span className="sr-only">{name}</span>
             </Link>
