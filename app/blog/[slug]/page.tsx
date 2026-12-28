@@ -67,14 +67,14 @@ export default PostLayout;
 
 export async function generateStaticParams() {
   return allPosts.map((post) => ({
-    slug: post.url,
+    slug: post.slug,
   }));
 }
 
 export async function generateMetadata({
   params,
 }: any): Promise<Metadata | undefined> {
-  const post = allPosts.find((post) => post.url === params.slug);
+  const post = allPosts.find((post) => post.slug === params.slug);
   if (!post) {
     return;
   }
